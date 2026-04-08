@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jujutsu Hand Tracking Mechanics</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- MediaPipe dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Start screen required for Web Audio API permissions -->
+        <div id="start-screen" class="overlay-screen">
+            <h1>Jujutsu Interactions</h1>
+            <p>Audio engines require manual start.</p>
+            <button id="start-btn">Initialize Experience</button>
+        </div>
+
+        <!-- Hidden video element to capture the webcam stream -->
+        <video class="input_video" style="display: none;"></video>
+        
+        <!-- Canvas for rendering -->
+        <canvas class="output_canvas"></canvas>
+        
+        <!-- Loading overlay (hidden by default until start) -->
+        <div id="loading" class="loading-overlay hidden">
+            <div class="loader">Waking up Neural Network...</div>
+        </div>
+    </div>
+
+    <!-- Our custom logic -->
+    <script src="script.js"></script>
+</body>
+</html>
